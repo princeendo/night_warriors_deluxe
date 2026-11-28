@@ -1036,7 +1036,9 @@ is not already on the base disc goes on disc).
   EXP-0063 confirmed the untimed fight, the ordinary VS countdown, and the
   stock soft-reset exit. EXP-0064 located the stock round-start position
   routine. EXP-0065 proved native round setup can run again during the
-  active Training fight. Next, qualify a Training-only reset chord.
+  active Training fight. EXP-0066 connected the shoulder chord and found
+  a stage-rendering defect on the second reset. EXP-0067 tests including
+  the preceding stock transition.
 
 ## Later Milestones (outline only)
 

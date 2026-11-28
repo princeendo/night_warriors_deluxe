@@ -2232,3 +2232,14 @@ in the same arena with the KO bytes clear and the clock untimed. The
 control did not reposition or refill Rikuo. Ruff, mypy, and the diff
 whitespace check passed for the probe. The EXP-0063 file offsets now use
 the builder's `MAIN.BIN` load base `0x06012000`.
+
+## 2026-11-28 — Training reset shortcut and background defect (TRN-003)
+
+EXP-0066 mapped hold R, tap L to native phase 3 via the active round tick.
+Two resets placed the fighters and kept infinity. The stock exit restored
+the patched sites. Ordinary VS retained both pad inputs, ignored the reset
+chord, counted down, and reached `TIME OVER` and the next round in a
+near-expiry control. The second Training reset left the waterfall green
+through the clock sampling interval. Rejected phase 3 as a release
+candidate. The images, RAM writes, and exact replays are recorded in
+EXP-0066. The sector scan, pytest (142), Ruff, mypy, and diff checks passed.

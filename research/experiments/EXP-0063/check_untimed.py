@@ -12,7 +12,7 @@ sys.path[:0] = [
     str(Path(__file__).resolve().parents[1] / name) for name in ("EXP-0061", "EXP-0062")
 ]
 from build_solo import PADS, pad_hook  # noqa: E402
-from build_training import COMBAT, TITLE_BASE, overlay  # noqa: E402
+from build_training import COMBAT, TITLE_BASE, CombatPatch, overlay  # noqa: E402
 from check_solo import (  # noqa: E402
     WRITER,
     check_ordinary_vs,
@@ -56,9 +56,11 @@ def verify_clock(agent: Agent, out: Path, training: bool) -> None:
         raise ValueError(f"ordinary VS clock should count down: {samples}")
 
 
-def verify_exit(agent: Agent, out: Path) -> None:
+def verify_exit(
+    agent: Agent, out: Path, extra_rules: tuple[CombatPatch, ...] = ()
+) -> None:
     _, enable, disabled = pad_hook()
-    rules = (*COMBAT, (enable, disabled, b"\x00\x09"), *TIMER_RULES)
+    rules = (*COMBAT, (enable, disabled, b"\x00\x09"), *TIMER_RULES, *extra_rules)
     _, labels = overlay(rules)
     slot = bytes.fromhex("000004D7") + (labels["title_task"] - TITLE_BASE).to_bytes(
         4, "big"
