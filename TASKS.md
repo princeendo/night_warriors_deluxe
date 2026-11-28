@@ -262,6 +262,12 @@ task repeats a sibling task, the note names it for its method only.
   chain and the returning title had the stock words. The playable
   cart-free mode is next (`TRN-003`).
 
+- **2026-11-28: checkout cleanup.** Moved interim builds and older research
+  evidence to the verified homelab archive. The original discs, PSP
+  transcript, current Training checkpoints, and hardware candidates are
+  available locally. See the cleanup entry in `research_log.md` and the
+  archive location in `local_agent_guidance.md`.
+
 ## Milestones
 
 This project merges two releases rather than translating one, so the sibling

@@ -2130,3 +2130,49 @@ build recipe re-emitted the exact title payload and manifest. The matched
 KO and chain checks passed. `./invenv.sh pytest -q` passed 142 tests.
 Ruff lint, formatting, repository mypy, experiment mypy with the helper
 paths, and `git diff --check` all passed.
+
+## 2026-11-28 — Checkout cleanup
+
+Archived 11 interim disc builds and 32 older evidence and reference paths
+to `NightWarriorsDeluxe-Saturn-2026-11-28-cleanup` on the homelab. The two
+tar bundles contain 7,261 regular files and 164 symlinks. The archive
+README explains how to restore individual paths. The previous
+2026-11-19 play-session archive remains available separately. The machine's
+archive path and access method are in `local_agent_guidance.md`.
+
+Created the bundles with macOS `tar --no-xattrs --no-mac-metadata --no-fflags`.
+The homelab verifier compared each member with the local manifests,
+including SHA-256 and size for every file and exact symlink targets.
+Sample extractions from both bundles matched the Mac copies with `cmp`.
+The published archive includes the manifests, verifier and `SHA256SUMS`.
+
+| Bundle | File bytes | Tar SHA-256 |
+| --- | ---: | --- |
+| `historical-builds.tar` | 5,450,782,239 | `0d87e44c175e821b93d6f939b3687edcb8a22bf65ca0fa2348d24307ff1c40d5` |
+| `research-evidence.tar` | 5,322,856,457 | `c7ee3cd1ed98b4985705f9c3bbb65c44ee851718562cdc429962e3a2a5a21fec` |
+
+Also removed `build/exp0052_base_recheck` after `diff -qr` matched it to
+`build/next_release_candidate`, plus duplicate release output and temporary
+Chrome profiles and caches. Removed the old `build/Night Warriors (Deluxe).zip`
+after `tools.release.check_zips 0.1.0` reproduced its exact Track 1 from
+the release patch and SHA-256 confirmed the CUE and Track 2 matched the
+untouched US source. The checkout is about 5.4 GiB after removing about
+11.0 GiB.
+
+The first build after cleanup caught the PSP epilogue transcript in the
+archived reference folder. Restored
+`local/ref002/psp_epilogues/transcript.md` from the archive and verified
+its SHA-256. The current builders reproduced their retained BIN/CUE sets
+and manifests byte for byte with these commands and `diff -qr`:
+
+```sh
+./invenv.sh python research/experiments/EXP-0061/build_training.py build/cleanup-exp0061-check
+./invenv.sh python research/experiments/EXP-0038/build_edition.py build/cleanup-v0.2.0-check
+```
+
+The Training build's Track 1 was `922de539…09fb` and the v0.2.0 build's
+was `d74e7476…5d6d`. All seven original disc components matched their
+intake hashes. `./invenv.sh pytest -q -p no:cacheprovider` passed 142 tests.
+Ruff lint and format checks with `--no-cache`, mypy with
+`--cache-dir /dev/null`, and `git diff --check` passed.
+`TRN-003` is the next ready Training task.
