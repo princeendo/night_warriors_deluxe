@@ -2221,3 +2221,14 @@ fighters, so P1's X was `02280000` in round two after `022A0000` in round
 one. A confirmation run reproduced the writes and full round transition.
 The commands, checkpoint hash and local capture are in EXP-0064. Ruff
 lint and format checks, mypy, and `git diff --check` passed.
+
+## 2026-11-28 — Native round setup from live Training (TRN-003)
+
+EXP-0065 reentered phase 3 from a live untimed Victor versus Rikuo fight.
+The control and trial used the same checkpoint, movement, and one-vitality
+setup. Only the trial wrote `0003` to `0x06080868`. It reached both stock
+position writers, restored Rikuo to `0090`, and returned to live phase 5
+in the same arena with the KO bytes clear and the clock untimed. The
+control did not reposition or refill Rikuo. Ruff, mypy, and the diff
+whitespace check passed for the probe. The EXP-0063 file offsets now use
+the builder's `MAIN.BIN` load base `0x06012000`.

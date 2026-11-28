@@ -990,3 +990,15 @@ and `0x06021462` wrote both X coordinates on the same frame, returning to
 both Y words from the camera Y word at `0x06083244` plus 40.
 
 Reproduce: [EXP-0064](../research/experiments/EXP-0064/README.md).
+
+## D-065: A live Training fight can reenter native round setup
+
+Holds for: EXP-0063, US Enhanced, `CUT`, no cart, Victor versus Rikuo
+(`TRN-003`, `EXP-0065`). From live Training phase `0005`, writing `0003`
+to `0x06080868` executed both position writers from D-064. Rikuo went
+from one vitality to `0090`, the fighter IDs and backdrop persisted,
+and the bout resumed in phase `0005` with the clock untimed and the KO
+bytes clear. The paired control kept one vitality and did not run the
+position writers.
+
+Reproduce: [EXP-0065](../research/experiments/EXP-0065/README.md).

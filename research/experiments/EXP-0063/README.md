@@ -25,13 +25,13 @@ Add two instruction words to the table of Training-only writes. The on-disc
 `MAIN.BIN` has the stock clock words. The existing title wrapper applies the
 two changes on Training entry and restores the stock words when the title
 task initializes again. File offsets below are within `MAIN.BIN`, based at
-`0x06010000`. `solo_manifest.json` records the emitted `TITLE.O` changes,
+`0x06012000`. `solo_manifest.json` records the emitted `TITLE.O` changes,
 including the wrapper and start-call detour.
 
 | Address | File offset | Stock | Training | Purpose |
 |---|---:|---|---|---|
-| `0x0601A1F8` | `0xA1F8` | `6030` | `E000` | Read as Off for clock initialization and HUD setup. |
-| `0x0601A27A` | `0xA27A` | `6020` | `E000` | Read as Off for the countdown tick. |
+| `0x0601A1F8` | `0x81F8` | `6030` | `E000` | Read as Off for clock initialization and HUD setup. |
+| `0x0601A27A` | `0x827A` | `6020` | `E000` | Read as Off for the countdown tick. |
 
 Compared with EXP-0062, only `TITLE.O` changes on disc. The wrapper grows
 from 278 to 318 bytes at `0x0600EA00` (SHA-256

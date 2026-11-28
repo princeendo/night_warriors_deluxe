@@ -1035,8 +1035,8 @@ is not already on the base disc goes on disc).
   stayed idle. Ordinary VS kept the stock combat words and separate pads.
   EXP-0063 confirmed the untimed fight, the ordinary VS countdown, and the
   stock soft-reset exit. EXP-0064 located the stock round-start position
-  routine. Next, test that round setup can run again during Training with
-  the same fighters and stage.
+  routine. EXP-0065 proved native round setup can run again during the
+  active Training fight. Next, qualify a Training-only reset chord.
 
 ## Later Milestones (outline only)
 
