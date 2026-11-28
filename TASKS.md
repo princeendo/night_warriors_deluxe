@@ -262,6 +262,11 @@ task repeats a sibling task, the note names it for its method only.
   chain and the returning title had the stock words. The playable
   cart-free mode is next (`TRN-003`).
 
+- **2026-11-28: native Training row and solo selection verified** (`TRN-003`,
+  `EXP-0062`, D-062). One pad selected Victor and Rikuo and reached a
+  cart-free fight. P1 moved Victor while Rikuo held position. Ordinary
+  two-pad VS kept its independent selections. The stock timer still runs.
+
 - **2026-11-28: checkout cleanup.** Moved interim builds and older research
   evidence to the verified homelab archive. The original discs, PSP
   transcript, current Training checkpoints, and hardware candidates are
@@ -1012,7 +1017,7 @@ is not already on the base disc goes on disc).
 
 ### TRN-003 - Build the cart-free Training menu and fight loop
 
-- **Status:** `READY`
+- **Status:** `IN_PROGRESS`
 - **Dependencies:** TRN-002 (done for the tested combat paths).
 - **Acceptance criteria:** Enter Training from the title with one physical
   controller, choose both fighters, and load an idle dummy with no time
@@ -1020,6 +1025,9 @@ is not already on the base disc goes on disc).
   cold boot and the full path under `CUT` with no cart, then play ordinary
   VS and confirm stock round endings. Extend move and matchup coverage
   during prototype validation and record any additional KO branch.
+- **Progress:** EXP-0062 reached Victor versus Rikuo through the Training
+  row with `CUT` and no port-2 controller. P1 moved its fighter while P2
+  stayed idle. Ordinary VS kept the stock combat words and separate pads.
 
 ## Later Milestones (outline only)
 

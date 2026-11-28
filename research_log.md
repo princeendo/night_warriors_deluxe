@@ -2176,3 +2176,20 @@ intake hashes. `./invenv.sh pytest -q -p no:cacheprovider` passed 142 tests.
 Ruff lint and format checks with `--no-cache`, mypy with
 `--cache-dir /dev/null`, and `git diff --check` passed.
 `TRN-003` is the next ready Training task.
+
+## 2026-11-28 — Native Training entry and solo selection (TRN-003)
+
+EXP-0062 traced the stock VS selector from the EXP-0061 title state.
+In the sequential trace P1 completed speed, fighter and mode before
+P2 moved its own cursor. An early P2 Start in the exploratory run locked
+the default fighter and is unnecessary for the sequential path.
+
+The fourth title row installs the combat variants and a 52-byte post-pad
+hook. A cold boot with port 2 absent selected Victor and Rikuo through
+P1 alone, loaded their reduced sets and walked Victor with Rikuo idle.
+A second cold boot with two pads used ordinary VS and demonstrated that
+P1 and P2 select independently. Both runs were muted. The Training clock
+still counts down. D-062 records the observed one-controller behavior.
+
+The disc-sector check passed across 209,924 sectors. `./invenv.sh pytest -q`
+passed 142 tests. Ruff, mypy, and `git diff --check` passed.

@@ -947,3 +947,19 @@ round. Following the stock reset chord and the opening sequence, the new
 title task was present and all three combat sites held the stock words.
 
 Reproduce: [EXP-0061](../research/experiments/EXP-0061/README.md).
+
+## D-062: A Training title row can hand both VS fighter selections to one pad
+
+Holds for: `build/exp0062_solo`, US Enhanced in Mednafen, `CUT`, no cart,
+Victor versus Rikuo (`TRN-003`, `EXP-0062`).
+
+The title's Training row maps into the tested VS entry. At accepted entry
+it changes the post-pad hook's branch at `0x06045686` from `A00D` to
+`0009`. The hook supplies logical P2 presence and copies P1 input to P2
+only between the two selectors' ready states at `0x060809BA` and
+`0x060809BC`. With port 2 disconnected, P1 selected both fighters and
+entered the fight. P1 then moved Victor while Rikuo's X coordinate held.
+Ordinary VS on the same build left the branch disabled and used each
+physical port independently.
+
+Reproduce: [EXP-0062](../research/experiments/EXP-0062/README.md).

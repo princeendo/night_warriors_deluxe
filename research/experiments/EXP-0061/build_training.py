@@ -10,8 +10,8 @@ from pathlib import Path
 
 EXPERIMENTS = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(EXPERIMENTS / name) for name in ("EXP-0052", "EXP-0038")]
-import build_edition  # noqa: E402
-import build_tag  # noqa: E402
+import build_edition as build_edition  # noqa: E402
+import build_tag as build_tag  # noqa: E402
 
 from tools.sh2.asm import Assembler  # noqa: E402
 
@@ -25,6 +25,8 @@ START_GAME_RESUME = 0x06004240
 MENU_START_RETURN = 0x060051A0
 MENU_CURSOR = 0x06080868
 TRAINING_REQUEST = WRAPPER  # byte in TITLE.O, zero at each overlay load
+
+type CombatPatch = tuple[int, bytes, bytes]
 
 # (address, stock bytes, Training bytes). The strike variant preserves the
 # two-word vitality difference needed by reaction setup (EXP-0060).
@@ -45,8 +47,8 @@ def jump(a: Assembler, label: str) -> None:
     a.nop()
 
 
-def combat_writes(a: Assembler, column: int) -> None:
-    for index, (_, stock, training) in enumerate(COMBAT):
+def combat_writes(a: Assembler, column: int, combat: tuple[CombatPatch, ...]) -> None:
+    for index, (_, stock, training) in enumerate(combat):
         code = stock if column == 1 else training
         a.mov_l_label(f"combat_{index}", 1)
         for offset in range(0, len(code), 2):
@@ -56,7 +58,7 @@ def combat_writes(a: Assembler, column: int) -> None:
                 a.add_imm(2, 1)
 
 
-def overlay() -> tuple[bytes, dict[str, int]]:
+def overlay(combat: tuple[CombatPatch, ...] = COMBAT) -> tuple[bytes, dict[str, int]]:
     a = Assembler(WRAPPER)
     a.label("training_request")
     a.data(bytes(4))
@@ -67,7 +69,7 @@ def overlay() -> tuple[bytes, dict[str, int]]:
     a.branch("bf", "edition")
     a.mov_imm(1, 0)
     a.mov_b_store(0, 1)
-    combat_writes(a, 1)
+    combat_writes(a, 1, combat)
     a.label("edition")
     jump(a, "edition_task")
 
@@ -88,7 +90,7 @@ def overlay() -> tuple[bytes, dict[str, int]]:
     a.branch("bf", "stock_start")
     a.mov_imm(0, 0)
     a.mov_b_store(0, 1)
-    combat_writes(a, 2)
+    combat_writes(a, 2, combat)
     a.label("stock_start")
     a.mov_l_label("first_call", 3)
     a.jsr(3)
@@ -107,11 +109,11 @@ def overlay() -> tuple[bytes, dict[str, int]]:
             "first_call": 0x06036950,
             "second_call": 0x06037DC2,
             "resume": START_GAME_RESUME,
-            **{f"combat_{i}": row[0] for i, row in enumerate(COMBAT)},
+            **{f"combat_{i}": row[0] for i, row in enumerate(combat)},
         },
     )
     for column in (1, 2):
-        for index, (_, stock, training) in enumerate(COMBAT):
+        for index, (_, stock, training) in enumerate(combat):
             code = stock if column == 1 else training
             for offset in range(0, len(code), 2):
                 a.label(f"bytes_{column}_{index}_{offset}")
@@ -121,8 +123,10 @@ def overlay() -> tuple[bytes, dict[str, int]]:
     return a.assemble(), a.labels
 
 
-def patch_title(title: bytes) -> tuple[bytes, dict[str, object]]:
-    extra, labels = overlay()
+def patch_title(
+    title: bytes, combat: tuple[CombatPatch, ...] = COMBAT
+) -> tuple[bytes, dict[str, object]]:
+    extra, labels = overlay(combat)
     start = WRAPPER - TITLE_BASE
     if len(title) > start or WRAPPER + len(extra) > OVERLAY_END:
         raise ValueError("Training wrapper overlaps title data or its RAM limit")
