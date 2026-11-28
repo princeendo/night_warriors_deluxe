@@ -963,3 +963,19 @@ Ordinary VS on the same build left the branch disabled and used each
 physical port independently.
 
 Reproduce: [EXP-0062](../research/experiments/EXP-0062/README.md).
+
+## D-063: Training can use the native untimed clock without changing Time Limit
+
+Holds for: `build/exp0063_untimed`, US Enhanced in Mednafen, `CUT`, no cart,
+Victor versus Rikuo (`TRN-003`, `EXP-0063`).
+
+Replacing `6030` at `0x0601A1F8` and `6020` at `0x0601A27A` with `E000`
+selects the native Time Limit Off paths in fight initialization and in the
+clock tick. The Training HUD displayed infinity and `0x06080976` remained
+`0063` over 420 frames. The applied option at `0x06080A21` remained `01`.
+On the same image, ordinary VS retained the stock instructions and the
+clock went from 96 to 86 over 420 frames. The stock A+B+C then Start soft
+reset restored the patched words and ordinary physical pad mask at the
+returned title.
+
+Reproduce: [EXP-0063](../research/experiments/EXP-0063/README.md).

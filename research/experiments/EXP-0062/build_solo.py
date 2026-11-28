@@ -15,6 +15,7 @@ from build_training import (
     OVERLAY_END,
     TITLE_BASE,
     TRAINING_REQUEST,
+    CombatPatch,
     build_edition,
     build_tag,
     jump,
@@ -180,10 +181,10 @@ def replace(
     return {"address": address, "before": before.hex(), "after": after.hex()}
 
 
-def build(out: Path) -> int:
+def build(out: Path, extra_rules: tuple[CombatPatch, ...] = ()) -> int:
     files = build_edition.files()
     resident, enable, disabled = pad_hook()
-    combat = (*COMBAT, (enable, disabled, b"\x00\x09"))
+    combat = (*COMBAT, (enable, disabled, b"\x00\x09"), *extra_rules)
     stock_main = (build_edition.EXTRACTED / "MAIN.BIN").read_bytes()
     main = bytearray(build_tag.patch_main(stock_main))
     main_changes = [
@@ -196,6 +197,10 @@ def build(out: Path) -> int:
             PAD_HOOK.to_bytes(4, "big"),
         ),
     ]
+    for address, stock, training in extra_rules:
+        offset = address - build_tag.MAIN_BASE
+        if len(stock) != len(training) or main[offset : offset + len(stock)] != stock:
+            raise ValueError(f"unexpected source bytes at {address:08X}")
     files["MAIN.BIN"] = bytes(main)
     title_body, report = patch_title(build_tag.patch_title(files["TITLE.O"]), combat)
     menu, labels = menu_code()

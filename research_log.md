@@ -2193,3 +2193,20 @@ still counts down. D-062 records the observed one-controller behavior.
 
 The disc-sector check passed across 209,924 sectors. `./invenv.sh pytest -q`
 passed 142 tests. Ruff, mypy, and `git diff --check` passed.
+
+## 2026-11-28 — Untimed Training and title exit (TRN-003)
+
+EXP-0063 routes the two gameplay reads of Time Limit to the stock untimed
+branches during Training. The cold-boot one-pad bout showed infinity and
+held the clock at `0063` for 420 frames. The applied option remained `01`.
+The two-pad ordinary control counted from 96 to 86 over 420 frames with
+the stock clock instructions. The Training soft reset returned to the
+title, restored the clock, pad, and combat words, and recovered the real
+port mask. The reset went through the stock opening.
+
+The exact build, replay, and disc-check commands are in EXP-0063. The
+sector scan found zero errors in 209,924 sectors. `./invenv.sh pytest -q`
+passed 142 tests. `./invenv.sh ruff check`, `./invenv.sh ruff format --check`
+and `./invenv.sh mypy` passed for the affected scripts or project, as
+applicable. `git diff --check` passed. Position reset is the next open
+part of TRN-003.

@@ -267,6 +267,11 @@ task repeats a sibling task, the note names it for its method only.
   cart-free fight. P1 moved Victor while Rikuo held position. Ordinary
   two-pad VS kept its independent selections. The stock timer still runs.
 
+- **2026-11-28: untimed Training and return to title verified** (`TRN-003`,
+  `EXP-0063`, D-063). Training shows the native infinity symbol. Two-pad VS
+  still counts down with Time Limit On. The soft-reset chord returns to the
+  title and restores all mode-scoped instructions.
+
 - **2026-11-28: checkout cleanup.** Moved interim builds and older research
   evidence to the verified homelab archive. The original discs, PSP
   transcript, current Training checkpoints, and hardware candidates are
@@ -1028,6 +1033,9 @@ is not already on the base disc goes on disc).
 - **Progress:** EXP-0062 reached Victor versus Rikuo through the Training
   row with `CUT` and no port-2 controller. P1 moved its fighter while P2
   stayed idle. Ordinary VS kept the stock combat words and separate pads.
+  EXP-0063 confirmed the untimed fight, the ordinary VS countdown, and the
+  stock soft-reset exit. Next, trace the ordinary round-start position
+  writes for a reset that retains the chosen fighters and stage.
 
 ## Later Milestones (outline only)
 
