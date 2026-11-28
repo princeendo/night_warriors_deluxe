@@ -1002,3 +1002,17 @@ bytes clear. The paired control kept one vitality and did not run the
 position writers.
 
 Reproduce: [EXP-0065](../research/experiments/EXP-0065/README.md).
+
+## D-066: The Training reset can use the full native round transition
+
+Holds for: EXP-0067, US Enhanced in Mednafen, `CUT`, no cart, Victor versus
+Rikuo (`TRN-003`). Holding R and tapping L requests native round phase 2
+through a Training-only patch in the active round tick. Both resets ran
+the native position routine once and kept the same stage and fighters.
+The waterfall remained animated after both resets. The stock soft reset
+restored the ordinary code on return to title. Two-pad ordinary VS
+ignored the chord and reached timeout and the next round. In the one-pad
+fight, Victor completed two holds against one-vitality Rikuo with clear KO
+bytes and the untimed clock.
+
+Reproduce: [EXP-0067](../research/experiments/EXP-0067/README.md).

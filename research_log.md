@@ -2243,3 +2243,22 @@ near-expiry control. The second Training reset left the waterfall green
 through the clock sampling interval. Rejected phase 3 as a release
 candidate. The images, RAM writes, and exact replays are recorded in
 EXP-0066. The sector scan, pytest (142), Ruff, mypy, and diff checks passed.
+
+## 2026-11-28 — Training prototype with native reset cleanup (TRN-003)
+
+EXP-0067 changed the Training reset request from phase 3 to phase 2. The
+cold-boot run confirmed one-pad selection, movement and the untimed fight.
+Its first 330-frame reset observation window ended at `NOW LOADING`. The
+same-image checkpoint replay used a longer window and confirmed two resets
+with restored positions, normal waterfall animation, and return to live
+play within the 633-frame sample. The exit restored all ordinary code in
+the title. Two-pad VS passed the countdown, timeout, and next-round control.
+Victor held one-vitality Rikuo twice with clear KO bytes. No new KO path was
+observed. The CUE and tracks are under `build/exp0067_clean_reset`.
+
+The build, replays, and `tools.disc.iso9660 --check` commands are in EXP-0067.
+The scan found zero errors across 209,924 sectors. `./invenv.sh pytest -q`
+passed 142 tests. Ruff lint and format, project and experiment mypy, and
+`git diff --check` passed. TRN-003 is complete on the specified Mednafen
+configuration. The physical Saturn check and additional arena coverage
+remain open.

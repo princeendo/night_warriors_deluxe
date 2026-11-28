@@ -272,6 +272,12 @@ task repeats a sibling task, the note names it for its method only.
   still counts down with Time Limit On. The soft-reset chord returns to the
   title and restores all mode-scoped instructions.
 
+- **2026-11-28: cart-free Training prototype complete** (`TRN-003`,
+  `EXP-0067`, D-066). `build/exp0067_clean_reset` adds hold R, tap L to
+  reset the current match. A+B+C then Start exits through the stock opening.
+  Mednafen verified two resets, the title exit, an ordinary VS round ending,
+  and Victor's hold against Rikuo. Hardware timing is open.
+
 - **2026-11-28: checkout cleanup.** Moved interim builds and older research
   evidence to the verified homelab archive. The original discs, PSP
   transcript, current Training checkpoints, and hardware candidates are
@@ -1022,7 +1028,7 @@ is not already on the base disc goes on disc).
 
 ### TRN-003 - Build the cart-free Training menu and fight loop
 
-- **Status:** `IN_PROGRESS`
+- **Status:** `DONE`
 - **Dependencies:** TRN-002 (done for the tested combat paths).
 - **Acceptance criteria:** Enter Training from the title with one physical
   controller, choose both fighters, and load an idle dummy with no time
@@ -1037,8 +1043,12 @@ is not already on the base disc goes on disc).
   stock soft-reset exit. EXP-0064 located the stock round-start position
   routine. EXP-0065 proved native round setup can run again during the
   active Training fight. EXP-0066 connected the shoulder chord and found
-  a stage-rendering defect on the second reset. EXP-0067 tests including
-  the preceding stock transition.
+  a stage-rendering defect on the second reset. EXP-0067 included the
+  preceding stock transition and cleared that defect in the repeat test.
+  The same image passed one-pad cold boot and selection, repeated reset,
+  exit, ordinary VS time-over into the next round, and the Victor/Rikuo
+  hold trial. The reset uses the stock load and round intro. Physical
+  Saturn play remains unverified.
 
 ## Later Milestones (outline only)
 
