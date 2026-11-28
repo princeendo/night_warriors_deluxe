@@ -1034,8 +1034,9 @@ is not already on the base disc goes on disc).
   row with `CUT` and no port-2 controller. P1 moved its fighter while P2
   stayed idle. Ordinary VS kept the stock combat words and separate pads.
   EXP-0063 confirmed the untimed fight, the ordinary VS countdown, and the
-  stock soft-reset exit. Next, trace the ordinary round-start position
-  writes for a reset that retains the chosen fighters and stage.
+  stock soft-reset exit. EXP-0064 located the stock round-start position
+  routine. Next, test that round setup can run again during Training with
+  the same fighters and stage.
 
 ## Later Milestones (outline only)
 

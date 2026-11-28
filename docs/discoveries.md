@@ -979,3 +979,14 @@ reset restored the patched words and ordinary physical pad mask at the
 returned title.
 
 Reproduce: [EXP-0063](../research/experiments/EXP-0063/README.md).
+
+## D-064: The stock round setup places both fighters relative to the camera
+
+Holds for: EXP-0061 ordinary VS, US Enhanced, `CUT`, no cart, Demitri versus
+Victor (`TRN-003`, `EXP-0064`). During the round-two transition, `0x0602145C`
+and `0x06021462` wrote both X coordinates on the same frame, returning to
+`0x0601F98A`. The routine at `0x06021448` takes the camera X word at
+`0x06083240` and adds 104 for P1 and 280 for P2. The same routine computes
+both Y words from the camera Y word at `0x06083244` plus 40.
+
+Reproduce: [EXP-0064](../research/experiments/EXP-0064/README.md).

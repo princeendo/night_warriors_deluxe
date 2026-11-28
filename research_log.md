@@ -2210,3 +2210,14 @@ passed 142 tests. `./invenv.sh ruff check`, `./invenv.sh ruff format --check`
 and `./invenv.sh mypy` passed for the affected scripts or project, as
 applicable. `git diff --check` passed. Position reset is the next open
 part of TRN-003.
+
+## 2026-11-28 — Stock round-start positioning (TRN-003)
+
+EXP-0064 watched both X position words across a stock KO and round two.
+The preliminary 180-frame wait was too short and captured the win pose.
+With 240 more frames, the trace found the paired writes at `0x0602145C`
+and `0x06021462`. The stock routine uses the current camera for both
+fighters, so P1's X was `02280000` in round two after `022A0000` in round
+one. A confirmation run reproduced the writes and full round transition.
+The commands, checkpoint hash and local capture are in EXP-0064. Ruff
+lint and format checks, mypy, and `git diff --check` passed.
