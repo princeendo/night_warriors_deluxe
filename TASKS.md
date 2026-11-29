@@ -284,6 +284,10 @@ task repeats a sibling task, the note names it for its method only.
   available locally. See the cleanup entry in `research_log.md` and the
   archive location in `local_agent_guidance.md`.
 
+- **2026-11-29: `COV-001` closed by explicit user decision.** The
+  completed surface audit and unresolved items are recorded in
+  `docs/coverage_exceptions.md`.
+
 ## Milestones
 
 This project merges two releases rather than translating one, so the sibling
@@ -1072,6 +1076,6 @@ tasks" just in time). The method for each is in the three sibling documents.
 | LOC-001 | M7 | **Done (2026-11-27, EXP-0048, D-047):** saved EDITION / US / JAPANESE preference for the stock fighter-name surfaces in the Enhanced editions. Both Original editions use the edition names. The text audit records supporting names inside their scripts. |
 | UI-001 | M8 | **Done (2026-11-27, EXP-0050, D-049):** reviewed the matched title, attract, menus, boot presentation, gameplay text, ending and credits. The captured regional differences are in the surface inventory and register. |
 | UI-002 | M8 | **DONE (2026-11-28, EXP-0052–EXP-0053, D-050–D-053).** `build/exp0053_deluxe_title` animates the chosen wordmark from its first frame, displays Design F in every edition, and dims it behind the OPTION MODE text. Verified the no-save default, all four saved editions, and title redraw from Options. Physical Saturn timing remains open. |
-| COV-001 | M8 | **IN_PROGRESS; explicitly deferred from v0.2.0 by the user (2026-11-27).** The surface audit is recorded. Remaining rows, test gaps and out-of-scope references are in `docs/coverage_exceptions.md`; full regional coverage remains open. |
+| COV-001 | M8 | **DONE by explicit user decision (2026-11-29).** The surface audit is recorded. The remaining regional differences and hardware checks are retained in `docs/coverage_exceptions.md`. |
 | SPECIAL-001 | M9, user approval | Unused or unreachable assets, debug features, hidden content. |
 | REL-001 | after M5 | **Done (2026-11-25, v0.1.0 prepared):** `make_patch`, `make_zips`, `check_zips` and unit tests copied from Cyberbots (`bac6fde`) and parameterized for Night Warriors Deluxe (xdelta-only per user decision 2026-11-25). Patch `night_warriors_deluxe.Track1.xdelta` (54,362 bytes, SHA-256 `01f3aeab…fa82`, RA MD5 `8c7156c2…7e9e` unchanged) and zip `night_warriors_deluxe_0.1.0_xdelta.zip` (49,807 bytes, SHA-256 `92b8c26c…30e0`) built twice byte-identically and verified with `check_zips --expect 25e05ec1…f1be`. Release docs in `release/`; remaining backlog tasks (`END-005`, `QUO-001`, `LOC-001`, `REF-004`/`UI-001`/`COV-001`, `DIFF-002`, `REF-001`, `REF-003`) explicitly deferred by user decision 2026-11-25. Patches stay under `build/` as Release assets only (`AGENTS.md` rule 21). |

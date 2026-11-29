@@ -2262,3 +2262,14 @@ passed 142 tests. Ruff lint and format, project and experiment mypy, and
 `git diff --check` passed. TRN-003 is complete on the specified Mednafen
 configuration. The physical Saturn check and additional arena coverage
 remain open.
+
+## 2026-11-29 — Regional coverage closeout (COV-001)
+
+Colin: “I'm okay manually closing COV-001 as completed. Let's mark it
+as complete, one way or another.” Marked the task DONE by user
+decision. The audit's evidence and its limits remain recorded in
+`docs/coverage_exceptions.md`, including Victor's altered reduced
+frames, remaining program differences and physical Saturn checks.
+The next unblocked tasks are REF-001 and REF-003 using the supplied
+arcade archives and manual scans. Documentation checked with
+`git diff --check`.
