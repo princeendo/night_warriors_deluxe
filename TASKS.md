@@ -298,11 +298,12 @@ task repeats a sibling task, the note names it for its method only.
   pause only in Training and keeps manual Start pause. Mednafen checks
   passed, and Colin confirmed it resolved the pause loop on his Satiator.
 
-- **2026-11-29: v0.3.0 built and verified.** The release BIN/CUE in
+- **2026-11-29: v0.3.0 published.** The release BIN/CUE in
   `build/release/v0.3.0-disc` matches the tested EXP-0068 image. The
   packaged xdelta applied to a clean US Track 1 and reproduced that
-  image. The [release notes](release/notes_v0.3.0.md) and
-  [Reddit materials](release/reddit_images_v0.3.0.md) are ready.
+  image. The public xdelta download matched the local package.
+  [GitHub release](https://github.com/princeendo/night_warriors_deluxe/releases/tag/v0.3.0)
+  · [Reddit materials](release/reddit_images_v0.3.0.md)
 
 ## Milestones
 

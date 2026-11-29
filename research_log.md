@@ -2344,3 +2344,10 @@ each entry matched the build manifest by SHA-256. Four unedited Reddit
 screenshots are indexed in [release/reddit_images_v0.3.0.md](release/reddit_images_v0.3.0.md).
 `./invenv.sh pytest -q` passed 142 tests. Ruff lint, Ruff format,
 mypy, and `git diff --check` passed.
+
+Annotated tag `v0.3.0` points to `acc1a811010e32ee48e292ac1945cf3567b39e3a`.
+`git ls-remote` confirmed the tag and peeled target. Published
+**0.3.0: Training Mode** as `princeendo`. The public GitHub API identified
+it as the latest release and returned the expected size and SHA-256 for
+its xdelta asset. The downloaded ZIP matched that SHA-256.
+[GitHub release](https://github.com/princeendo/night_warriors_deluxe/releases/tag/v0.3.0)
