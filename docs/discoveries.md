@@ -1041,7 +1041,8 @@ Writing `E400` in place of `E401` at `0x0601D4BE` makes that branch report
 zero to the stock pause logic. EXP-0068 applies it only in Training, which
 stayed active with either missing pad bit and still paused and resumed on
 Start. Exiting Training restored `E401`, and ordinary VS on the same disc
-still paused when either pad bit was missing. The physical trigger of the
-reported Satiator pause remains unverified.
+still paused when either pad bit was missing. Colin confirmed the fix
+resolved the pause loop on the Satiator on 2026-11-29. The exact physical
+controller-presence readings remain unobserved.
 
 Reproduce: [EXP-0068](../research/experiments/EXP-0068/README.md).

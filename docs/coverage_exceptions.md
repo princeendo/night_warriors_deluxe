@@ -7,7 +7,7 @@ on 2026-11-29. The limits below carry forward from the audit.
 
 | Item | Current disposition | Remaining evidence or decision |
 | --- | --- | --- |
-| Japanese/US branding, boot art and license lines | The v0.2.0 candidate uses the US title and intro. The later UI-002 build draws the saved edition's regional wordmark at the title. The BIOS follows the US base image's area. | Physical boot and title behavior remain part of the console check. |
+| Japanese/US branding, boot art and license lines | v0.3.0 draws the saved edition's regional wordmark at the title. The boot intro and the BIOS area are from the US base image. | Title-specific timing on the real Saturn remains unverified. |
 | Regional menu wording, fighter labels and narrative names | Edition selects MODE SELECT wording. The names preference can override fighter labels in Enhanced. The original script controls supporting names and names inside dialogue. | Live names-preference checks covered selection, HUD and the quote language. The loading/results/cast behavior is supported by the traced readers and merits console verification. |
 | Victory quotes | Retail selection is mapped for both discs. US Enhanced adds one Japanese translation for each of the four conditions for each fighter, retaining the official US lines. | Additional Japanese entries outside this 56-translation set remain in the Japanese quote inventory. |
 | Appendix and animation | Stock Appendix code and setting were checked. Deluxe makes the menu available by default and enables full mixed-matchup animation with 4 MiB. ANI-003 closed by user decision on emulator evidence. | Real Saturn timing, sprites and stability with 4 MiB remain unverified. |

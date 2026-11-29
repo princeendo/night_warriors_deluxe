@@ -100,7 +100,8 @@ or address errors. Source hashes still match the retail manifest.
 
 The Satiator card holds the three candidate files under `NWD-TRAIN-FIX`.
 All three hashes matched the build manifest after the copy. The original
-menu entry still has the EXP-0067 Track 1 hash.
+menu entry still has the EXP-0067 Track 1 hash. Colin reported that the
+pause loop was fixed on the Saturn with the Satiator on 2026-11-29.
 
 ## Conclusion
 
@@ -110,9 +111,9 @@ retains the stock behavior.
 
 ## Uncertainty
 
-The injected mask reproduces the reported sequence. Why the physical
-Saturn paused at match start remains open until a console check. This
-experiment does not establish that the Satiator changes controller input.
+The injected mask reproduces the reported sequence. The console check
+verified the symptom was resolved. Controller-presence bits were not
+measured on the physical Saturn.
 
 ## Reproduction
 

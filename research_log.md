@@ -2323,3 +2323,24 @@ The next verification is starting Training on the Saturn from the candidate.
 no issues in 57 files. `./invenv.sh ruff check .`,
 `./invenv.sh ruff format --check .`, and `git diff --check` passed.
 The Mode 1 sector check passed and the original disc hashes still match.
+
+## 2026-11-29 — v0.3.0 Training Mode release
+
+Colin confirmed the `NWD-TRAIN-FIX` Satiator build resolved the pause loop
+and requested a 0.3.0 release. The fresh `EXP-0068/build_pause_fix.py`
+build in `build/release/v0.3.0-disc` matched all three verified candidate
+files. The sector check passed on all 209,924 Track 1 sectors. The
+[release guide](release/README.md#rebuild-the-patch-from-this-repository)
+records the build, xdelta3 3.2.2, package, and application-check commands.
+`make_patch` verified deterministic patch bytes. The two xdelta ZIPs
+matched byte for byte, and `check_zips` reproduced the release Track 1 from
+the clean US original. The 70,894-byte download ZIP has SHA-256
+`673a0310eccbf0eafce88d9fbf6704fdca7c0b20d5356592a036777c4cfd749c`.
+
+The local BIN/CUE ZIP is 441,442,751 bytes with SHA-256
+`6f2f0cb3869e5b840c34c772e5b4ffb6c72911eeee6729b3e08fed3abe95739d`.
+`zip -j -X -6` archived the CUE and both tracks from the rebuilt disc, and
+each entry matched the build manifest by SHA-256. Four unedited Reddit
+screenshots are indexed in [release/reddit_images_v0.3.0.md](release/reddit_images_v0.3.0.md).
+`./invenv.sh pytest -q` passed 142 tests. Ruff lint, Ruff format,
+mypy, and `git diff --check` passed.

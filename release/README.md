@@ -1,6 +1,6 @@
 # Release Patch: Night Warriors Deluxe (Saturn)
 
-This folder describes version 0.2.0 of the patch for the US Sega Saturn
+This folder describes version 0.3.0 of the patch for the US Sega Saturn
 release of **Night Warriors: Darkstalkers' Revenge** (Capcom, 1996, T-1208H):
 what it changes, how to apply it, and how to rebuild it from this repository.
 
@@ -8,10 +8,11 @@ what it changes, how to apply it, and how to rebuild it from this repository.
 data, which this project never commits (`AGENTS.md` rule 21). They are
 published as GitHub Release assets.
 
-[`night_warriors_deluxe_v0.2.0.json`](night_warriors_deluxe_v0.2.0.json) is
+[`night_warriors_deluxe_v0.3.0.json`](night_warriors_deluxe_v0.3.0.json) is
 the xdelta patch's record (hashes, sizes, xdelta3 version and flags): metadata
-only. The 0.1.0 metadata remains in
-[`night_warriors_deluxe.json`](night_warriors_deluxe.json).
+only. For earlier patches, use the instructions and hashes from their tags.
+[v0.2.0 guide](https://github.com/princeendo/night_warriors_deluxe/blob/v0.2.0/release/README.md)
+[v0.1.0 guide](https://github.com/princeendo/night_warriors_deluxe/blob/v0.1.0/release/README.md)
 
 ## What the Patch Changes
 
@@ -45,9 +46,18 @@ the game's `N_WARRIORS_` backup-RAM save; existing stock US saves default to
 - **`JP ORIGINAL`:** runs the US code set in Japanese mode — Japanese fighter
   names (Gallon, Zabel, Aulbath, Phobos, Lei-Lei), Japanese main endings and
   epilogues, Japanese voices and poses, and no US auto-pause on missing
-  controller. *(Because `JP ORIGINAL` runs on the US code and graphic set, the
-  US title screen, intro logo, and US-only code differences remain; see "Known
-  Limits".)*
+  controller. The Japanese editions use the Vampire Hunter title screen and
+  retain the US base disc's boot intro.
+
+Additional changes in 0.3.0:
+
+- Training is available from the title. One controller selects both fighters
+  for an untimed match with an idle opponent. It works without a RAM cart.
+- In Training, hold R and tap L to reset the match through the stock loading
+  screen and round intro. Hold A+B+C and tap Start to return through the
+  opening. Start alone pauses and resumes.
+- All four editions show a silver DELUXE mark. The US editions show the
+  Night Warriors wordmark and the JP editions show Vampire Hunter.
 
 Additional changes in 0.2.0:
 
@@ -90,7 +100,7 @@ xdelta3 -d -s "Night Warriors - Darkstalkers' Revenge (USA) (Track 1).bin" \
 1. Run it in the folder with the original image. The patch is plain VCDIFF: no
    secondary compression, a 16 MiB window, no application header.
 2. The result's SHA-256 must be
-   `d74e7476e73b24b2a21f0f3824795cfc9bb5ded698d8ed6678a7a83c72555d6d` (also in
+   `f26edccbe3b14e628f2155061c13e22810cc1757611d8a9600b7ce30dd92688e` (also in
    the zip's `README.txt`, "patched Track 1").
 3. Replace Track 1 with it under its original file name so the CUE still finds
    it. Keep Track 2 and the CUE unchanged.
@@ -102,26 +112,25 @@ cart is not qualified for `FULL`.
 
 ### Why there is no .ssp patch
 
-Version 0.2.0 ships **xdelta only**. The build relocates and resizes `TITLE.O`
+Version 0.3.0 ships **xdelta only**. The build relocates and resizes `TITLE.O`
 and `ST2HIS.BIN` into Track 1's free tail sectors; xdelta patches Track 1 in
 place while keeping every sector layout and Track 2 unchanged.
 
 ## Known Limits
 
-- **Emulation vs. real hardware:** the combined 0.2.0 candidate cold-booted in
-  Mednafen. The 4 MiB `FULL` path was observed through two Arcade rounds in
-  Mednafen. Per user decision, the release assumes hardware parity for this
-  feature; real Saturn timing, stability and sprite behavior are not
-  independently verified (`EXP-0051`).
+- **Verification.** The 0.3.0 disc cold-booted in Mednafen. The Training
+  pause-loop fix also passed on a real Saturn with a Satiator. The 4 MiB
+  `FULL` path was observed through two Arcade rounds in Mednafen in the
+  previous release (`EXP-0051`). Its hardware timing and stability remain
+  open.
 - **RetroAchievements:** the disc header RetroAchievements hashes (first 512
   bytes of Track 1 sector 0 user data, MD5 `8c7156c2e38f75a9ec54016427967e9e`)
   is unchanged. RetroAchievements currently has no Sega Saturn set for *Night
   Warriors*; achievement triggering is untested.
-- **`JP ORIGINAL` differences from the standalone Japanese disc:** runs the US
-  code set in Japanese mode (`EDITION-001`), so the US title screen, intro
-  logo, and US-only code changes remain.
-- **Regional coverage:** the surface audit is recorded, but `COV-001` remains
-  open. Remaining items and evidence gaps are listed in
+- **Japanese editions.** They run the US code set in Japanese mode
+  (`EDITION-001`) and retain the US boot intro and US-specific code.
+- **Regional coverage.** The completed `COV-001` audit and remaining
+  evidence gaps are recorded in
   [`docs/coverage_exceptions.md`](../docs/coverage_exceptions.md).
 - **Epilogue text differences:** the official PSP *Darkstalkers Chronicle*
   English epilogues shorten some Japanese epilogues and alter details/meaning
@@ -136,18 +145,18 @@ local PSP epilogue transcript from `EXP-0020`); see the top-level
 ```bash
 # 1. Build the combined candidate. This script incorporates the tracked source
 #    specifications and local transcript required by the README's Files You Need.
-./invenv.sh python research/experiments/EXP-0038/build_edition.py build/next_release_candidate
+./invenv.sh python research/experiments/EXP-0068/build_pause_fix.py build/release/v0.3.0-disc
 # 2. Generate and round-trip verify the xdelta patch.
-./invenv.sh python -m tools.disc.make_patch --built-dir build/next_release_candidate \
-  --stem night_warriors_deluxe --out-dir build/release/v0.2.0-patch/patch \
-  --record release/night_warriors_deluxe_v0.2.0.json
+./invenv.sh python -m tools.disc.make_patch --built-dir build/release/v0.3.0-disc \
+  --stem night_warriors_deluxe --out-dir build/release/v0.3.0-patch/patch \
+  --record release/night_warriors_deluxe_v0.3.0.json
 # 3. Package the reproducible zip and verify applying it to the untouched Track 1.
-./invenv.sh python -m tools.release.make_zips 0.2.0 build/release/v0.2.0 --kinds xdelta \
-  --records release --patches build/release/v0.2.0-patch \
-  --variant night_warriors_deluxe_v0.2.0 patch \
-  "US Enhanced, US Original, JP Enhanced, and JP Original (switched in OPTION MODE)"
-./invenv.sh python -m tools.release.check_zips 0.2.0 build/release/v0.2.0 local/rel/v0.2.0-check \
-  --kinds xdelta --expect d74e7476e73b24b2a21f0f3824795cfc9bb5ded698d8ed6678a7a83c72555d6d
+./invenv.sh python -m tools.release.make_zips 0.3.0 build/release/v0.3.0 --kinds xdelta \
+  --records release --patches build/release/v0.3.0-patch \
+  --variant night_warriors_deluxe_v0.3.0 patch \
+  "Training mode and four editions (US Enhanced, US Original, JP Enhanced, JP Original)"
+./invenv.sh python -m tools.release.check_zips 0.3.0 build/release/v0.3.0 local/rel/v0.3.0-check \
+  --kinds xdelta --expect f26edccbe3b14e628f2155061c13e22810cc1757611d8a9600b7ce30dd92688e
 ```
 
 The full publishing checklist is in [`RELEASING.md`](RELEASING.md).
