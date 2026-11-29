@@ -25,6 +25,9 @@ the mirror's catalog description is only secondary metadata.
   `docs/localization_policy.md`).
 - The [CPS-II arcade sets](../references/arcade_cps2/README.md) (`REF-001`):
   verified regional references for arcade content and official wording.
+- The [packaged Saturn manuals](../references/saturn_manuals/README.md)
+  (`REF-003`): official printed character profiles, move instructions and regional
+  terminology.
 - Web research (`references/web_research/`): leads only, never evidence about
   these discs (rule 27); its sources are listed below with what each may be
   used for.
@@ -546,7 +549,7 @@ is evidence about these discs.
 | Official English releases | US Saturn *Night Warriors*; PSP *Chronicle* (US); arcade `nwarru` and other English sets | US Saturn, PSP and CPS-II US arcade sources on hand and hashed |
 | Translation or restoration projects | Arcade Patches restoration (5) | unofficial, arcade-only; no Saturn project searched for in this task |
 | Text dumps and transcripts | Megnetto FAQ (11), quotes wiki (10), Dreadnautilus post (12), VGFacts thread (21) | leads for locating text only; 12 and 21 conflict |
-| Guides and manuals | move list (14), Saturn strategy guide (17), *Perfect Guide* (22); the two Saturn manuals | none on hand; manuals are `REF-003` |
+| Guides and manuals | move list (14), Saturn strategy guide (17), *Perfect Guide* (22); the two Saturn manuals | Both packaged manuals on hand and compared (`REF-003`). Strategy guides remain leads. |
 | Visual references | VG Museum arcade endings (18) | arcade only |
 
 ## This Project's Evidence Sources
@@ -557,5 +560,6 @@ is evidence about these discs.
 | US Saturn image | `references/saturn_us/README.md` |
 | US PSP *Chronicle* image | `references/psp_chronicle_us/README.md` |
 | CPS-II arcade sets | `references/arcade_cps2/README.md` |
+| JP and US Saturn manuals | `references/saturn_manuals/README.md` |
 | The user's web research | `references/web_research/` |
 | The sibling projects' method and tools | `docs/playbook_from_mshvsf.md`, `docs/lessons_from_xvsf.md`, `docs/lessons_from_cyberbots.md` |

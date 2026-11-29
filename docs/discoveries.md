@@ -1016,3 +1016,17 @@ fight, Victor completed two holds against one-vitality Rikuo with clear KO
 bytes and the untimed clock.
 
 Reproduce: [EXP-0067](../research/experiments/EXP-0067/README.md).
+
+## D-067: The two Saturn manuals give different fighter profiles
+
+Holds for: the Capcom Saturn manual scans for JP `T-1202G` and US
+`T-1208H` (`REF-003`, `BIO-01`). In roster order, JP printed
+pp. 14–27 have character lines, move commands and fighting advice.
+US pp. 12–25 use the same roster order and give profile fields and
+prose descriptions alongside the move lists. The JP Guard Cancel
+table (p. 28) lists Pyron's Zodiac Fire. Pyron is absent from the US
+Guard Reversals table (p. 26). Both booklets explicitly exclude
+Anakaris from their tables. These findings describe the printed
+manuals.
+
+Reproduce: [scan identities and page comparison](../references/saturn_manuals/README.md).

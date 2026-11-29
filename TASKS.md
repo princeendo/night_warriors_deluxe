@@ -288,6 +288,10 @@ task repeats a sibling task, the note names it for its method only.
   completed surface audit and unresolved items are recorded in
   `docs/coverage_exceptions.md`.
 
+- **2026-11-29: arcade and printed reference intake complete.** Eight
+  arcade sets passed the MAME 0.289 audit (`REF-001`). The JP and US
+  Saturn manuals are hashed and compared by page (`REF-003`, D-067).
+
 ## Milestones
 
 This project merges two releases rather than translating one, so the sibling
@@ -570,13 +574,18 @@ is not already on the base disc goes on disc).
 
 ### REF-003 - Paired manuals (off-disc, optional)
 
-- **Release scope:** explicitly deferred from v0.2.0 by the user on 2026-11-27; task remains open.
-- **Status:** `BACKLOG`
-- **Milestone:** M9 or out of scope
+- **Release scope:** deferred from v0.2.0 by the user on 2026-11-27.
+- **Status:** `DONE`
+- **Scope:** Off-disc reference.
 - **Dependencies:** DOC-002.
-- **Blockers:** No scans supplied; whether printed material is in scope is still to ask.
+- **Blockers:** None.
 - **Objective:** Resolve `BIO-01` or reject it as outside a disc image.
 - **Acceptance criteria:** A page-level JP/US comparison with provenance, or `REJECTED` with the user's reason.
+
+- **Done (2026-11-29, D-067):** Hashed and compared both packaged manuals
+  by page. The US profile and biography pages correspond to JP move and
+  tactics pages. The [manual comparison](references/saturn_manuals/README.md)
+  maps all 14 fighters and resolves `BIO-01` as an off-disc difference.
 
 ### REF-004 - Inventory the text, audio and presentation surfaces of both releases
 

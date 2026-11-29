@@ -2286,3 +2286,21 @@ archives and the shared device archive in
 `references/arcade_cps2/README.md`. Use `nwarru` and `vhuntj` for
 the official US and JP comparison. `nwarrud` is a Phoenix Edition
 bootleg. REF-001 is done. Next is REF-003. `git diff --check` passed.
+
+## 2026-11-29 — Paired Saturn manuals (REF-003)
+
+Verified byte-identical copies with `cmp -s`. `shasum -a 256` and
+`pdfinfo` recorded the 17-page JP scan and 36-page US scan. Poppler
+26.11.0 `pdftoppm -scale-to 1900 -png` rendered all 53 PDF pages.
+Apple Vision OCR assisted the review of the page images. The covers
+identify T-1202G and T-1208H. The manual comparison in
+`references/saturn_manuals/README.md` maps all 14 fighters. The US profiles and the difference in the printed guard
+reversal tables are recorded in D-067. This closes REF-003 and
+BIO-01 as a printed reference. The manifest sizes and hashes, page counts,
+and all 14 fighter mappings were checked. `./invenv.sh pytest -q` passed
+142 tests. `./invenv.sh ruff check tools tests`,
+`./invenv.sh ruff format --check tools tests`, `./invenv.sh mypy`, and
+`git diff --check` passed.
+
+All REF tasks are complete. The title, 4 MiB animation and Training
+console checks remain available as follow-up.
