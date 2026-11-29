@@ -543,14 +543,19 @@ is not already on the base disc goes on disc).
 
 ### REF-001 - Decide and intake the arcade sets (optional)
 
-- **Release scope:** explicitly deferred from v0.2.0 by the user on 2026-11-27; task remains open.
-- **Status:** `BACKLOG`
+- **Release scope:** deferred from v0.2.0 by the user on 2026-11-27.
+- **Status:** `DONE`
 - **Milestone:** GATE-TRANSLATION
 - **Dependencies:** DOC-002.
-- **Blockers:** No arcade sets supplied. Ask the user when an investigation needs them (deferred from `DOC-002`).
+- **Blockers:** None.
 - **Objective:** Decide whether the CPS-II *Vampire Hunter* / *Night Warriors* sets are wanted as a reference (regional branches, English ending text, quote selection), and if so hash and verify them.
 - **Acceptance criteria:** Either each zip is hashed and matched to a MAME set with a pinned MAME version, or the task is `REJECTED` with the user's reason.
 - **Notes:** Cyberbots found the US arcade kept both regions' assets and chose by a region byte (`docs/lessons_from_cyberbots.md`, section 7). The web research's audio and pose leads (AUD-04, ANI-01) are arcade leads.
+
+- **Done (2026-11-29):** All eight supplied ZIPs were hashed and verified
+  against MAME 0.289 with the parent set and the shared QSound archive.
+  The [reference record](references/arcade_cps2/README.md) identifies the
+  official US/JP pair and the Phoenix Edition bootleg.
 
 ### REF-002 - Decide and intake the PSP Darkstalkers Chronicle (optional)
 

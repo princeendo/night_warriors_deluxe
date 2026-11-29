@@ -23,8 +23,8 @@ the mirror's catalog description is only secondary metadata.
   `references/psp_chronicle_us/README.md`): the official English donor for
   the epilogues (`EXP-0020`, D-019; user decisions of 2026-11-15 in
   `docs/localization_policy.md`).
-- The CPS-II arcade sets: not supplied (`REF-001`). A comparison source for
-  shared localisation, not a Saturn structure.
+- The [CPS-II arcade sets](../references/arcade_cps2/README.md) (`REF-001`):
+  verified regional references for arcade content and official wording.
 - Web research (`references/web_research/`): leads only, never evidence about
   these discs (rule 27); its sources are listed below with what each may be
   used for.
@@ -499,8 +499,10 @@ matches the pinned identity.
   `vhuntjr1s` (Japan 950307 stop version), `vhuntjr1` (Japan 950307),
   `vhuntjr2` (Japan 950302). Excluded: `nwarrud` (a "Phoenix Edition"
   bootleg) and the `vhunt2` sets (*Vampire Hunter 2*, a different game).
-- Reliability: the catalogue gives set identities and ROM fingerprints only.
-  It does not show any text, and no arcade set is on hand (`REF-001`).
+- Intake (`REF-001`): all eight supplied game archives passed the MAME 0.289
+  ROM audit with the parent and shared QSound data. The [archive
+  manifest](../references/arcade_cps2/README.md) records hashes and the
+  official comparison pair.
 
 ## Vampire Hunter Sources
 
@@ -541,7 +543,7 @@ is evidence about these discs.
 
 | Kind | Sources | Status here |
 | --- | --- | --- |
-| Official English releases | US Saturn *Night Warriors*; PSP *Chronicle* (US); arcade `nwarru` and other English sets | US Saturn and PSP on hand and hashed; arcade not supplied (`REF-001`) |
+| Official English releases | US Saturn *Night Warriors*; PSP *Chronicle* (US); arcade `nwarru` and other English sets | US Saturn, PSP and CPS-II US arcade sources on hand and hashed |
 | Translation or restoration projects | Arcade Patches restoration (5) | unofficial, arcade-only; no Saturn project searched for in this task |
 | Text dumps and transcripts | Megnetto FAQ (11), quotes wiki (10), Dreadnautilus post (12), VGFacts thread (21) | leads for locating text only; 12 and 21 conflict |
 | Guides and manuals | move list (14), Saturn strategy guide (17), *Perfect Guide* (22); the two Saturn manuals | none on hand; manuals are `REF-003` |
@@ -554,5 +556,6 @@ is evidence about these discs.
 | Japanese Saturn image (1M; three pressings, one data track) | `references/saturn_jp/README.md` |
 | US Saturn image | `references/saturn_us/README.md` |
 | US PSP *Chronicle* image | `references/psp_chronicle_us/README.md` |
+| CPS-II arcade sets | `references/arcade_cps2/README.md` |
 | The user's web research | `references/web_research/` |
 | The sibling projects' method and tools | `docs/playbook_from_mshvsf.md`, `docs/lessons_from_xvsf.md`, `docs/lessons_from_cyberbots.md` |

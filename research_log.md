@@ -2273,3 +2273,16 @@ frames, remaining program differences and physical Saturn checks.
 The next unblocked tasks are REF-001 and REF-003 using the supplied
 arcade archives and manual scans. Documentation checked with
 `git diff --check`.
+
+## 2026-11-29 — CPS-II arcade reference intake (REF-001)
+
+Colin supplied eight ZIPs. `cmp -s` verified the working copies.
+`mame -version` reported `0.289 (unknown)`. The first audit of the
+supplied directory reported missing `dl-1425.bin` for the shared
+QSound device on each set. With the existing local `qsound.zip`,
+`mame -rompath local/ref001/roms -verifyroms 'nwarr*' 'vhuntj*'`
+reported eight of eight good. `shasum -a 256` recorded all game
+archives and the shared device archive in
+`references/arcade_cps2/README.md`. Use `nwarru` and `vhuntj` for
+the official US and JP comparison. `nwarrud` is a Phoenix Edition
+bootleg. REF-001 is done. Next is REF-003. `git diff --check` passed.
