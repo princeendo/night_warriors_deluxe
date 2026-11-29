@@ -1030,3 +1030,18 @@ Anakaris from their tables. These findings describe the printed
 manuals.
 
 Reproduce: [scan identities and page comparison](../references/saturn_manuals/README.md).
+
+## D-068: Training can ignore the missing-controller pause check and keep Start
+
+Holds for: EXP-0067 and EXP-0068, US Enhanced in Mednafen, `CUT`, no cart,
+Victor versus Rikuo (`TRN-004`). Forcing a missing P2 bit at entry to
+`0x0601D474` made EXP-0067 pause. Start resumed after normal polling restored
+the mask, and forcing the same bit missing again paused the match again.
+Writing `E400` in place of `E401` at `0x0601D4BE` makes that branch report
+zero to the stock pause logic. EXP-0068 applies it only in Training, which
+stayed active with either missing pad bit and still paused and resumed on
+Start. Exiting Training restored `E401`, and ordinary VS on the same disc
+still paused when either pad bit was missing. The physical trigger of the
+reported Satiator pause remains unverified.
+
+Reproduce: [EXP-0068](../research/experiments/EXP-0068/README.md).

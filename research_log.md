@@ -2304,3 +2304,22 @@ and all 14 fighter mappings were checked. `./invenv.sh pytest -q` passed
 
 All REF tasks are complete. The title, 4 MiB animation and Training
 console checks remain available as follow-up.
+
+## 2026-11-29 — Training pause loop on Satiator (TRN-004)
+
+The Satiator card's existing Track 1 matched the EXP-0067 build. In
+Mednafen, an injected missing-P2 mask at the stock pause handler reproduced
+the pause, resume, and re-pause sequence. EXP-0068 adds one Training-only
+word to the existing title wrapper. The patched one-pad match stayed live
+under forced missing P1 and P2, and Start still toggled pause. The reset
+chord passed and exit restored the stock instruction. The experiment
+records the image hashes, code sites, screenshots, and exact commands.
+Two-pad ordinary VS still paused with either missing pad bit. The CUE and
+both tracks were copied into `NWD-TRAIN-FIX` on the Satiator card and
+verified by SHA-256. The previous entry kept its original Track 1 hash.
+The next verification is starting Training on the Saturn from the candidate.
+
+`./invenv.sh pytest -q` passed all 142 tests. `./invenv.sh mypy` reported
+no issues in 57 files. `./invenv.sh ruff check .`,
+`./invenv.sh ruff format --check .`, and `git diff --check` passed.
+The Mode 1 sector check passed and the original disc hashes still match.

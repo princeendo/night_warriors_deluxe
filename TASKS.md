@@ -292,6 +292,12 @@ task repeats a sibling task, the note names it for its method only.
   arcade sets passed the MAME 0.289 audit (`REF-001`). The JP and US
   Saturn manuals are hashed and compared by page (`REF-003`, D-067).
 
+- **2026-11-29: Training pause-loop candidate ready** (`TRN-004`,
+  `EXP-0068`, D-068). Forced missing-controller checks reproduced the
+  pause loop on the original build. The candidate suppresses this automatic
+  pause only in Training and keeps manual Start pause. Mednafen checks
+  passed. The Satiator card entry `NWD-TRAIN-FIX` is ready for console play.
+
 ## Milestones
 
 This project merges two releases rather than translating one, so the sibling
@@ -1067,6 +1073,23 @@ is not already on the base disc goes on disc).
   exit, ordinary VS time-over into the next round, and the Victor/Rikuo
   hold trial. The reset uses the stock load and round intro. Physical
   Saturn play remains unverified.
+
+### TRN-004 - Isolate the Training pause loop and build a console candidate
+
+- **Status:** `DONE`
+- **Dependencies:** TRN-003 (done for the tested Mednafen scope).
+- **Observation:** On the Satiator, Training starts paused and pauses
+  itself again after the player resumes.
+- **Acceptance criteria:** Reproduce the suspected pause mechanism under
+  controlled input. Verify that the Training build bypasses it, that
+  Start can still pause and resume, and that ordinary VS keeps its
+  stock disconnect behavior. Prepare an image for a console check.
+- **Progress:** [EXP-0068](research/experiments/EXP-0068/README.md)
+  reproduced the pause loop by forcing P2 absent at the stock pause check.
+  The new build passed the one-pad Training, Start, reset, title restore,
+  and two-pad ordinary VS checks. All three files on the Satiator SD card
+  match the build hashes. The next verification is to start a match on
+  the Saturn from `NWD-TRAIN-FIX` and observe whether it stays active.
 
 ## Later Milestones (outline only)
 
