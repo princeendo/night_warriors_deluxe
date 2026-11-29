@@ -22,12 +22,39 @@ Cyberbots. See [docs/playbook_from_mshvsf.md](docs/playbook_from_mshvsf.md),
 
 ## Download
 
-[Version 0.3.0](https://github.com/princeendo/night_warriors_deluxe/releases/tag/v0.3.0)
-adds Training mode for one controller with no RAM cart and regional Deluxe
-title screens. Training has an idle opponent, no time limit, and a match reset.
-[Release notes](release/notes_v0.3.0.md)
-The patch instructions and current feature summary are in
-[release/README.md](release/README.md).
+[Download the v0.3.0 xdelta ZIP](https://github.com/princeendo/night_warriors_deluxe/releases/download/v0.3.0/night_warriors_deluxe_0.3.0_xdelta.zip)
+
+Apply the patch to Track 1 of an untouched US BIN/CUE (Redump disc 5836,
+T-1208H V1.001). Keep Track 2 and the CUE as they are.
+[Patch instructions](release/README.md#apply-the-patch) ·
+[GitHub release](https://github.com/princeendo/night_warriors_deluxe/releases/tag/v0.3.0)
+
+## Version 0.3.0
+
+Select **TRAINING** from the title menu. One controller selects both fighters
+for an untimed match against an idle opponent. Training works without a RAM
+cart.
+
+| Input | Action |
+| --- | --- |
+| Tap Start | Pause or resume. |
+| Hold R and tap L | Reset the same matchup through the loading screen and round intro. |
+| Hold A+B+C and tap Start | Return through the opening. |
+
+The US editions show the **Night Warriors** title, the Japanese editions
+show **Vampire Hunter**, and all four display the silver **DELUXE** mark.
+Choose US Enhanced (the default), US Original, JP Enhanced, or JP Original
+under **EDITION** in OPTION MODE. [v0.3.0 release notes](release/notes_v0.3.0.md)
+
+## Version 0.2.0
+
+This version added **JP ENHANCED**, translated Japanese ending additions for
+Morrigan, Bishamon, Rikuo and Huitzil, a saved fighter-name preference in both
+Enhanced editions, and 56 translated victory-quote variants in US Enhanced.
+The Appendix starts unlocked. A 4 MiB Expansion RAM cartridge enables full
+animation for different fighters in Arcade and VS. Two sound fixes address
+Anakaris's opponent effects and Morrigan's Soul Fist panning.
+[Regional audit and remaining differences](docs/coverage_exceptions.md)
 
 ## Version 0.1.0
 
@@ -61,17 +88,6 @@ saves) switches between three editions at run time:
 
 The regional difference register is
 [docs/difference_register.md](docs/difference_register.md).
-
-## Version 0.2.0
-
-The verified candidate adds **JP ENHANCED**, translated Japanese ending
-additions for Morrigan, Bishamon, Rikuo and Huitzil, a saved fighter-name
-preference in both Enhanced editions, and 56 translated victory-quote
-variants in US Enhanced. The Appendix starts unlocked. A 4 MiB Expansion RAM
-cartridge enables full animation for different fighters in Arcade and VS; two
-sound fixes address Anakaris's opponent effects and Morrigan's Soul Fist
-panning. The regional audit and remaining evidence gaps are in
-[docs/coverage_exceptions.md](docs/coverage_exceptions.md).
 
 ## Patch Files
 
