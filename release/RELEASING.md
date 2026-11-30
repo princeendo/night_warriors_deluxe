@@ -29,7 +29,8 @@ account `princeendo` to create the release and upload
 `build/release/v0.3.0/night_warriors_deluxe_0.3.0_xdelta.zip`.
 Use [notes_v0.3.0.md](notes_v0.3.0.md) as the release description.
 Check the published release's tag, author, and asset size and SHA-256
-through the GitHub API. Keep the complete BIN/CUE and its ZIP local.
+through the GitHub API. Store the complete BIN/CUE and its ZIP in the
+private archive.
 
 ## Reddit
 

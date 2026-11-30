@@ -145,6 +145,7 @@ local PSP epilogue transcript from `EXP-0020`); see the top-level
 ```bash
 # 1. Build the combined candidate. This script incorporates the tracked source
 #    specifications and local transcript required by the README's Files You Need.
+mkdir -p build
 ./invenv.sh python research/experiments/EXP-0068/build_pause_fix.py build/release/v0.3.0-disc
 # 2. Generate and round-trip verify the xdelta patch.
 ./invenv.sh python -m tools.disc.make_patch --built-dir build/release/v0.3.0-disc \

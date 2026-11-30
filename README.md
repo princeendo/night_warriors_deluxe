@@ -29,6 +29,11 @@ T-1208H V1.001). Keep Track 2 and the CUE as they are.
 [Patch instructions](release/README.md#apply-the-patch) ·
 [GitHub release](https://github.com/princeendo/night_warriors_deluxe/releases/tag/v0.3.0)
 
+The project is in maintenance. v0.3.0 is the current release. The source,
+build instructions, and research records are in Git. Maintainers can restore
+the private build inputs and experiment evidence from the homelab using
+`local_agent_guidance.md` in Colin's checkout.
+
 ## Version 0.3.0
 
 Select **TRAINING** from the title menu. One controller selects both fighters
@@ -113,7 +118,8 @@ kept under the ignored paths below.
 ### Files You Need
 
 None of these are in the repository. They go at these paths (all ignored by
-git):
+git). For maintainers using the homelab, restore the `release-inputs` bundle,
+then run the extraction command below.
 
 | File | Where it goes | What it is |
 | --- | --- | --- |
@@ -138,6 +144,7 @@ Extract the files of US Track 1 (the source image is only read):
 ### Build the Release Patch
 
 ```bash
+mkdir -p build
 ./invenv.sh python research/experiments/EXP-0068/build_pause_fix.py build/release/v0.3.0-disc
 ```
 
@@ -145,7 +152,7 @@ Patch generation, zip packaging, and round-trip verification commands are in
 [release/README.md](release/README.md), "Rebuild the Patch from This
 Repository", and [release/RELEASING.md](release/RELEASING.md).
 
-## Development
+## Maintenance
 
 ### Python Tooling
 
@@ -171,7 +178,7 @@ for Night Warriors Deluxe until a task re-validates them (`AGENTS.md` rule 26).
 
 ### Local Data
 
-Game data stays under ignored paths:
+Restore game data and research artifacts to these ignored paths when needed:
 
 | Path | Holds |
 | --- | --- |

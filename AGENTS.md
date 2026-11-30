@@ -27,6 +27,13 @@ script. The target is one image offering the JP original, the US original and
 a US Enhanced edition (`docs/localization_policy.md`). `references/web_research/` holds the user's web research on those
 differences; it is a list of leads, not evidence about these discs.
 
+## Maintenance
+
+The project entered maintenance after v0.3.0. Address release fixes and
+reproduction requests as needed. Resume feature research only at the user's
+request. Before using a build or research artifact, check
+`local_agent_guidance.md` for its homelab bundle and restore instructions.
+
 ## Before Each Session
 
 1. Read `local_agent_guidance.md` if it exists. It holds this machine's user

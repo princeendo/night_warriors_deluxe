@@ -11,6 +11,11 @@ task repeats a sibling task, the note names it for its method only.
 
 ## Current State
 
+The project is in maintenance after the v0.3.0 release. Use the entries below
+as the research and release record. Resume feature work only at Colin's
+request. `BGM-003` is the next documented soundtrack experiment if that work
+resumes.
+
 - **2026-11-13: repository set up** (`SESSION-0001`). Phase A is done except
   the database check (`ENV-007`): Python project, rules, ignore list, the
   game-independent sibling tools with provenance, the three sibling method
@@ -317,6 +322,12 @@ task repeats a sibling task, the note names it for its method only.
   with 449 identical sound commands. An untimed Training run confirmed
   a complete wrap. The next build needs both sets of assets and the
   saved source option.
+
+- **2026-11-29: maintenance archive.** The homelab holds the local disc
+  images, release and interim builds, references, emulator, and experiment
+  evidence through EXP-0070. A clean checkout rebuilt the v0.3.0 Track 1
+  and xdelta ZIP from restored inputs and matched the published hashes.
+  See `local_agent_guidance.md` for the archive and restore commands.
 
 ## Milestones
 

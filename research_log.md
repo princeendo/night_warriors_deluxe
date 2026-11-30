@@ -2399,3 +2399,53 @@ BGM-003. No audio or disc data was staged.
 
 Verification passed with `./invenv.sh pytest -q` (142 tests), Ruff lint and
 format, mypy, and `git diff --check`.
+
+## 2026-11-29 — Maintenance archive
+
+Colin moved the project to maintenance after v0.3.0. Source, release
+records, tests, and experiment write-ups remain in Git. The soundtrack
+prototype is preserved through EXP-0070. BGM-003 is available if feature
+work resumes at Colin's request.
+
+Archived the checkout's ignored media, build outputs, extracted tracks,
+references, emulator, and experiment evidence from `d6558c3` in seven
+bundles under `NightWarriorsDeluxe-Saturn-2026-11-29-maintenance`. The
+archive contains 9,523 regular files and 103 symlinks, with 11,280,755,357
+file bytes and 8,676,962,390 compressed tar bytes. The archive location
+and restore instructions are in `local_agent_guidance.md`. The two
+earlier homelab archives remain available.
+
+Packed checkout-relative paths with macOS tar
+(`--no-xattrs --no-mac-metadata --no-fflags`) and Zstandard 1.5.7
+(`-T2 -3`). The homelab verifier decompressed each bundle and checked
+the full path inventory, every file's size and SHA-256, and each symlink
+target against the checkout's manifest. The published `SHA256SUMS` has
+SHA-256 `4229d057606f79094c5e235fbb782d110eda52ef19fac1778c493dc9c7ddac7f`.
+All seven original disc components matched the intake records.
+
+Restored the US BIN/CUE and PSP transcript from `release-inputs` into
+a clean copy of the v0.3.0 tag. Recreated the US extraction and ran the
+[release rebuild and xdelta round-trip](release/README.md#rebuild-the-patch-from-this-repository)
+with Python 3.13.13 and xdelta3 3.2.2. Track 1 matched
+`f26edccbe3b14e628f2155061c13e22810cc1757611d8a9600b7ce30dd92688e`.
+The xdelta ZIP matched
+`673a0310eccbf0eafce88d9fbf6704fdca7c0b20d5356592a036777c4cfd749c`
+and was byte-identical to the pre-archive copy. Added `mkdir -p build`
+to the build instructions after the clean checkout exposed that
+prerequisite. A selective restore also reproduced the EXP-0070 wrap
+stream and CUE symlink.
+
+After verifying the archive, removed the local artifact directories and
+recreatable Python environment and caches. The checkout went from 10.7 GiB
+to 9.9 MiB. With the artifact directories absent, these checks passed:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 ./invenv.sh pytest -q -p no:cacheprovider
+./invenv.sh ruff check --no-cache .
+./invenv.sh ruff format --check --no-cache .
+PYTHONDONTWRITEBYTECODE=1 ./invenv.sh mypy --cache-dir /dev/null
+git diff --check
+```
+
+Pytest passed all 142 tests. Use the archive README to restore any removed
+path. `./setup_venv.sh` recreates the Python environment.
