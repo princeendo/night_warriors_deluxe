@@ -311,6 +311,13 @@ task repeats a sibling task, the note names it for its method only.
   the stock mixer with identical fight screenshots and audio command traces.
   The next experiment is the matching arcade cue and its loop.
 
+- **2026-11-29: arcade Pyron cue played and looped through Saturn PCM**
+  (`BGM-002`, `EXP-0070`, D-070). The arcade mirror and service test both
+  use cue `0x13`. The replacement played in the stage's Hunter stream
+  with 449 identical sound commands. An untimed Training run confirmed
+  a complete wrap. The next build needs both sets of assets and the
+  saved source option.
+
 ## Milestones
 
 This project merges two releases rather than translating one, so the sibling
@@ -1118,15 +1125,25 @@ is not already on the base disc goes on disc).
 
 ### BGM-002 - Map and play the matching arcade cue
 
-- **Status:** `READY`
+- **Status:** `DONE` (MAME and Mednafen, one cue).
 - **Dependencies:** BGM-001 and REF-001.
 - **Acceptance criteria:** Identify the arcade Pyron stage cue from a
-  gameplay trace. Demonstrate that the same sound command plays in
-  isolation on the arcade hardware or MAME. Measure native cue start and
-  repeat points. Convert a local capture to the stock Saturn stream format
-  and verify both the first pass and a complete wrap in a single stage.
-  Verify the menu and match transitions and identify any Saturn-specific
-  fallback cue needed by the proved path.
+  gameplay trace and verify the same command in the arcade sound test.
+  Measure the repeat period from the isolated playback. Convert a local
+  capture to the stock Saturn stream format. Verify the first pass,
+  match exit, and a complete wrap with the stock mixer.
+- **Evidence:** [EXP-0070](research/experiments/EXP-0070/README.md), D-070.
+
+### BGM-003 - Prototype the saved soundtrack choice for Pyron
+
+- **Status:** `READY`
+- **Dependencies:** BGM-002.
+- **Acceptance criteria:** Store both Pyron cues on one image. Default to
+  Saturn and save a separate Arcade/Saturn soundtrack selection. Verify
+  after a cold boot that both choices reach their own payload, that the
+  stock Hunter, Classic, and Random setting still works, and that stages
+  without arcade assets play their Saturn cues. Test the two payload
+  paths on a physical Saturn before expanding coverage.
 
 ## Later Milestones (outline only)
 

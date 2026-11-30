@@ -35,6 +35,9 @@ def main() -> None:
     parser.add_argument("out", type=Path)
     parser.add_argument("frames", type=int, nargs="+")
     parser.add_argument("--prepare-frames", type=int)
+    parser.add_argument(
+        "--hunter", action="store_true", help="force Hunter at cue selection"
+    )
     args = parser.parse_args()
 
     out = args.out.resolve()
@@ -50,6 +53,8 @@ def main() -> None:
             agent.command(f"savestate {out / 'before.mc0'}", "pause")
             agent.wait_halted()
         agent.breakpoints("pc", [f"{pc:08X}-{pc:08X}" for pc in PCS])
+        if args.hunter:
+            agent.onhit_write(0x0603AA04, 0x06080A26, b"\x00")
         for elapsed in args.frames:
             agent.frames(elapsed)
             status = agent.wait_halted(timeout=max(45, elapsed // 40))

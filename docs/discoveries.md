@@ -1060,3 +1060,19 @@ The replay's screenshots, 448 driver commands, and non-stream sound RAM
 at the in-fight checkpoint matched across both images.
 
 Evidence and reproduction: [EXP-0069](../research/experiments/EXP-0069/README.md).
+
+## D-070: The arcade Pyron cue can play and repeat through the Saturn Hunter stream
+
+MAME 0.289 records QSound command `0x13` when a Pyron mirror reaches
+Hellstorm in `nwarru`. The Sound & Voice Test issues the same command
+when code `0013` is played on its own. The Saturn's Hunter branch for
+stage index 11 requests cue `0x13` using `S130.BIN` and `S131.BIN`.
+
+A recording of the arcade sound test was packed into those two extents.
+The paired Mednafen fight kept 449 identical sound commands. At frame
+606 the cue buffer matched the arcade samples and the rest of sound RAM
+matched the control. In an untimed Training check, the eight 4 KiB blocks
+moved from near the end of the replacement `S131.BIN` to earlier offsets
+without leaving the fight.
+
+Evidence and reproduction: [EXP-0070](../research/experiments/EXP-0070/README.md).

@@ -2373,3 +2373,29 @@ starts with the arcade Pyron cue identity and isolated playback.
 
 Verification passed with `./invenv.sh pytest -q` (142 tests), Ruff lint and
 format, mypy, and `git diff --check`.
+
+## 2026-11-29 — EXP-0070: Arcade Pyron music on the Saturn PCM path
+
+Task: BGM-002
+
+In MAME 0.289, a headless `nwarru` Pyron mirror at Hellstorm and the
+Sound & Voice Test both issued QSound cue `0x13`. The service WAV
+reproduced byte for byte. Its RMS features support a 53.584-second repeat.
+Packed the captured stereo waveform as the Saturn Hunter stage cue
+`S130.BIN` and `S131.BIN`. The fixed on-disc loop stretches this prototype
+by about 0.33%.
+
+The paired Mednafen attract captures requested Hunter cue `0x13`,
+matched all 449 sound-driver commands and agreed outside the SCSP
+stream window. The after-fight captures matched. An untimed Training
+replay passed the first complete audio wrap with matched sample
+offsets before and after, one cue start, and the same stage and live
+fight phase. [EXP-0070](research/experiments/EXP-0070/README.md) records the
+inputs, output hashes, and reproduction commands. Both images passed
+the Mode 1 check and their replacement extents matched the packed audio.
+
+The separate saved soundtrack option and physical verification remain
+BGM-003. No audio or disc data was staged.
+
+Verification passed with `./invenv.sh pytest -q` (142 tests), Ruff lint and
+format, mypy, and `git diff --check`.
