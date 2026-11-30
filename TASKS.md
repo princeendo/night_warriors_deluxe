@@ -305,6 +305,12 @@ task repeats a sibling task, the note names it for its method only.
   [GitHub release](https://github.com/princeendo/night_warriors_deluxe/releases/tag/v0.3.0)
   · [Reddit materials](release/reddit_images_v0.3.0.md)
 
+- **2026-11-29: alternate-stage PCM proven in Mednafen** (`BGM-001`,
+  `EXP-0069`, D-069). The Classic branch of the Pyron stage used a stereo
+  32 kHz PCM stream from Track 1. A same-size replacement played through
+  the stock mixer with identical fight screenshots and audio command traces.
+  The next experiment is the matching arcade cue and its loop.
+
 ## Milestones
 
 This project merges two releases rather than translating one, so the sibling
@@ -1097,6 +1103,30 @@ is not already on the base disc goes on disc).
   and two-pad ordinary VS checks. All three files on the Satiator SD card
   match the build hashes. Colin tested `NWD-TRAIN-FIX` on the Saturn
   and confirmed the match-start pause loop was fixed.
+
+## Arcade Soundtrack
+
+### BGM-001 - Prove that the Saturn can play an alternate fight cue
+
+- **Status:** `DONE` (Mednafen, one tested stage and cue).
+- **Dependencies:** REF-001 and EMU-021.
+- **Acceptance criteria:** Identify the cue and playback format on one stage.
+  Change only its payload at the original extent. Reproduce the same fight
+  and exit with the expected stereo signal and matching sound-driver
+  commands.
+- **Evidence:** [EXP-0069](research/experiments/EXP-0069/README.md), D-069.
+
+### BGM-002 - Map and play the matching arcade cue
+
+- **Status:** `READY`
+- **Dependencies:** BGM-001 and REF-001.
+- **Acceptance criteria:** Identify the arcade Pyron stage cue from a
+  gameplay trace. Demonstrate that the same sound command plays in
+  isolation on the arcade hardware or MAME. Measure native cue start and
+  repeat points. Convert a local capture to the stock Saturn stream format
+  and verify both the first pass and a complete wrap in a single stage.
+  Verify the menu and match transitions and identify any Saturn-specific
+  fallback cue needed by the proved path.
 
 ## Later Milestones (outline only)
 

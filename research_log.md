@@ -2351,3 +2351,25 @@ Annotated tag `v0.3.0` points to `acc1a811010e32ee48e292ac1945cf3567b39e3a`.
 it as the latest release and returned the expected size and SHA-256 for
 its xdelta asset. The downloaded ZIP matched that SHA-256.
 [GitHub release](https://github.com/princeendo/night_warriors_deluxe/releases/tag/v0.3.0)
+
+## 2026-11-29 — EXP-0069: Alternate stage PCM proof
+
+Task: BGM-001
+
+Traced the US-based Deluxe attract fight from the EXP-0061 title checkpoint.
+Its Classic branch selected cue `0x54` for stage index 11. CD play starts at
+S540 and reads the contiguous S541 extent. The tested stream format is
+nominal 32 kHz stereo signed 16-bit PCM with alternating 4 KiB right and
+left blocks. Changed only S541 to synthetic tones and repeated the same
+checkpoint on both discs. WAV projections verified the tones and their
+channel order. The decoded audio commands, fight and post-fight screenshots,
+and sound RAM outside the stream window agreed. The Mode 1 check found zero
+bad sync, mode, or address fields on 209,924 sectors.
+
+[EXP-0069](research/experiments/EXP-0069/README.md) records the capture and
+patch commands, changed extent, checksums and signal measurements.
+The attract match stops the music before a full loop wraps. BGM-002
+starts with the arcade Pyron cue identity and isolated playback.
+
+Verification passed with `./invenv.sh pytest -q` (142 tests), Ruff lint and
+format, mypy, and `git diff --check`.

@@ -1046,3 +1046,17 @@ resolved the pause loop on the Satiator on 2026-11-29. The exact physical
 controller-presence readings remain unobserved.
 
 Reproduce: [EXP-0068](../research/experiments/EXP-0068/README.md).
+
+## D-069: The tested Pyron stage cue streams stereo PCM from Track 1
+
+In the US-based Deluxe Pyron/Bishamon attract fight, the Classic branch of
+the stage selector requests cue `0x54`. The loader reads the contiguous
+`S540.BIN` and `S541.BIN` extents and uses the stock sound driver's stereo,
+signed 16-bit PCM stream in sound RAM `0x78000–0x7FFFF`. The observed pitch
+word `0x79CE` is about 32 kHz. The disc stores 4 KiB of big-endian right
+samples followed by 4 KiB of left samples per stereo block. Replacing
+`S541.BIN` with known frequencies changed the two WAV channels as predicted.
+The replay's screenshots, 448 driver commands, and non-stream sound RAM
+at the in-fight checkpoint matched across both images.
+
+Evidence and reproduction: [EXP-0069](../research/experiments/EXP-0069/README.md).
